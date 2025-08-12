@@ -6,14 +6,16 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:15:26 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/10 17:18:03 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/08/12 16:54:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-t_philodata	init_data(char **argv, t_philodata data)
+t_philodata	init_data(char **argv)
 {
+	t_philodata	data;
+
 	data.n = ft_atoi(argv[1]);
 	data.die = ft_atoi(argv[2]);
 	data.eat = ft_atoi(argv[3]);
