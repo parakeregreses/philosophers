@@ -6,21 +6,23 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:13:28 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/12 17:54:21 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/08/31 14:09:34 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-void	philosophers(char **argv, struct timeval *t0)
+void	philosophers(t_philodata *data, suseconds_t t0)
 {
-	t_philodata		data;
-	struct timeval	*tv;
+	pthread_mutex_t	*mutex;
+	pthread_t		*threads;
 
-	data = init_data(argv);
-	usleep(3000);
-	tv = timestamp();
-	printf("%ld\n", (tv->tv_usec - t0->tv_usec)/1000);
-	free(tv);
-	free(t0);
+	mutex = create_n_mutex(data->n);
+	if (mutex == NULL)
+		return ;
+	threads = create_n_thread(data->n, mutex, data, t0);
+	if (threads == NULL)
+		return ;
+	destroy_n_mutex_and_free(data->n, mutex);
+	free(threads);
 }

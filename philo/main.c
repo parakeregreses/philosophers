@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:06:20 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/12 17:43:56 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/08/31 14:15:15 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,15 @@
 
 int	main(int argc, char **argv)
 {
-	struct timeval	*t0;
+	suseconds_t		*t0;
+	t_philodata		*data;
 
-	t0 = malloc(sizeof(struct timeval));
-	gettimeofday(t0, NULL);
-	if (argc != 5 && argc != 6)
-	{
-		printf("Arguments: number_of_philosophers time_to_die time_to_eat time_to_sleep [number_of_times_each_philosopher_must_eat]\n");
-		return (0);
-	}
-	philosophers(argv, t0);
+	t0 = malloc(sizeof(suseconds_t));
+	*t0 = timestamp();
+	if (parsing(argc, argv) == FALSE)
+		return (1);
+	data = init_data(argv);
+	if (data == NULL)
+		return (1);
+	philosophers(data, *t0);
 }

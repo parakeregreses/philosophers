@@ -1,9 +1,16 @@
-SRCS = \
-init_data.c\
-philosophers.c\
-main.c\
-ft_atoi.c\
-timestamp.c\
+SRCS = 						\
+		init_data.c			\
+		philosophers.c		\
+		main.c				\
+		ft_atoi.c			\
+		ft_itoa.c			\
+		timestamp.c			\
+		print_state_change.c\
+		create_n_thread.c	\
+		create_n_mutex.c	\
+		parsing.c			\
+		eating.c			\
+		routine.c			\
 
 OBJS = $(SRCS:.c=.o)
 

@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 16:51:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/12 16:52:48 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/08/31 11:34:53 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,18 @@ int	ft_atoi(const char *nptr)
 	if (nptr[sign] == '-')
 		res = -res;
 	return (res);
+}
+
+size_t	ft_strlen(const char *s)
+{
+	int	i;
+
+	if (s == NULL)
+		return (0);
+	i = 0;
+	while (s[i] != '\0')
+	{
+		i++;
+	}
+	return (i);
 }
