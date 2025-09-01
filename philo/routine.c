@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/31 14:19:26 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/01 21:51:02 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,10 @@ void	*routine(void *arg)
 {
 	t_routine_data	*info;
 	int				left_time;
-	
+	long long		tv;
+
 	info = (t_routine_data *) arg;
-	printf("philo %d, t0 = %ld\n", info->philo_id, info->t0);
+	tv = timestamp();
 	left_time = info->data->die;
 	while (left_time > 0)
 	{
@@ -27,9 +28,9 @@ void	*routine(void *arg)
 		left_time = info->data->die;
 		print_state_change(info->philo_id, info->t0, " is sleeping");
 		usleep(info->data->sleep);
-		left_time = left_time - (timestamp() - info->t0) * 1000;
+		print_state_change(info->philo_id, info->t0, " is done sleeping");
+		left_time = left_time - (timestamp() - info->t0);
 	}
-	
 	return ((void *)"exit");
 }
 
@@ -41,7 +42,7 @@ int	find_fork2_id(int i, int n)
 }
 
 t_routine_data	*init_routine_data(pthread_mutex_t *mutex,
-					t_philodata *data, int i, suseconds_t t0)
+					t_philodata *data, int i, long long t0)
 {
 	t_routine_data	*routine_data;
 

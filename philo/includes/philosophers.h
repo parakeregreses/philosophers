@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/31 14:07:03 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/01 21:51:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ typedef struct s_routine_data
 	int				fork2_id;
 	pthread_mutex_t	*mutex;
 	t_philodata		*data;
-	suseconds_t 	t0;
+	long long		t0;
 }					t_routine_data;
 
 enum e_booleen
@@ -55,7 +55,7 @@ enum e_booleen
 	TRUE=1
 };
 
-void			philosophers(t_philodata *data, suseconds_t t0);
+void			philosophers(t_philodata *data, long long t0);
 int				parsing(int argc, char **argv);
 t_philodata		*init_data(char **argv);
 int				ft_atoi(const char *nptr);
@@ -64,12 +64,12 @@ size_t			ft_strlen(const char *s);
 
 /*TIME MANAGEMENT*/
 
-suseconds_t	timestamp(void);
-void			print_state_change(int philo, suseconds_t t0, char *change);
+long long		timestamp(void);
+void			print_state_change(int philo, long long t0, char *change);
 
 /*THREADS*/
 pthread_t		*create_n_thread(int n, pthread_mutex_t	*mutex,
-					t_philodata *data, suseconds_t t0);
+					t_philodata *data, long long t0);
 
 /*MUTEX*/
 pthread_mutex_t	*create_n_mutex(int n);
@@ -78,7 +78,7 @@ void			destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex);
 /*ROUTINE*/
 void			*routine(void *arg);
 t_routine_data	*init_routine_data(pthread_mutex_t *mutex, t_philodata *data,
-					int i, suseconds_t t0);
+					int i, long long t0);
 void			eating(int eat, pthread_mutex_t left_fork,
 					pthread_mutex_t right_fork);
 #endif

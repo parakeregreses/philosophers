@@ -6,13 +6,13 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:13:28 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/31 14:09:34 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/01 21:48:32 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-void	philosophers(t_philodata *data, suseconds_t t0)
+void	philosophers(t_philodata *data, long long t0)
 {
 	pthread_mutex_t	*mutex;
 	pthread_t		*threads;
