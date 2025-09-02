@@ -5,3 +5,5 @@ datarace
 quand 1 seul philo meurt, tout s'arrete
 
 leaks
+
+left time a update mdrrrrrrrrrrrrrrrrr
