@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 11:10:07 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/01 21:48:32 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/02 14:21:57 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ pthread_t	*create_n_thread(int n, pthread_mutex_t *mutex,
 				(void *) init_routine_data(mutex, data, i + 1, t0));
 		if (code != 0)
 			return (thread_creation_error(threads, code));
-		pthread_join(threads[i], NULL);
 		i++;
 	}
 	return (threads);

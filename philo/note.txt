@@ -1,2 +1,9 @@
-rajouter un mutex sur print
+rajouter un mutex sur printf
 
+le philo peut mourir pendant son sommeil ?
+
+datarace
+
+quand 1 seul philo meurt, tout s'arrete
+
+leaks

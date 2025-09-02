@@ -3,7 +3,6 @@ SRCS = 						\
 		philosophers.c		\
 		main.c				\
 		ft_atoi.c			\
-		ft_itoa.c			\
 		timestamp.c			\
 		print_state_change.c\
 		create_n_thread.c	\
@@ -11,6 +10,7 @@ SRCS = 						\
 		parsing.c			\
 		eating.c			\
 		routine.c			\
+		wait_threads.c		\
 
 OBJS = $(SRCS:.c=.o)
 

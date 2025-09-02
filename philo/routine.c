@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/01 21:51:02 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/02 15:09:58 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,26 +18,33 @@ void	*routine(void *arg)
 	t_routine_data	*info;
 	int				left_time;
 	long long		tv;
+	int				i;
 
 	info = (t_routine_data *) arg;
 	tv = timestamp();
 	left_time = info->data->die;
+	i = 1;
 	while (left_time > 0)
 	{
-		eating(info->data->eat, info->mutex[info->philo_id - 1], info->mutex[info->fork2_id - 1]);
+		eating(info, i);
+		i++;
+		if (info->data->option > 0 && i == info->data->option)
+			return ((void *)"exit");
 		left_time = info->data->die;
-		print_state_change(info->philo_id, info->t0, " is sleeping");
-		usleep(info->data->sleep);
-		print_state_change(info->philo_id, info->t0, " is done sleeping");
+		print_state_change(info->philo_id, info->t0, "is sleeping");
+		usleep(info->data->sleep * 1000);
+		print_state_change(info->philo_id, info->t0, "is thinking");
 		left_time = left_time - (timestamp() - info->t0);
 	}
+	printf("left time = %d\n", left_time);
+	print_state_change(info->philo_id, info->t0, "died");
 	return ((void *)"exit");
 }
 
 int	find_fork2_id(int i, int n)
 {
 	if (i == n)
-		return (0);
+		return (1);
 	return (i + 1);
 }
 
