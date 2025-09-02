@@ -1,6 +1,4 @@
-rajouter un mutex sur printf
-
-le philo peut mourir pendant son sommeil ?
+le philo peut mourir pendant son sommeil ou en tenant une seule fourchette en main
 
 datarace
 

@@ -11,6 +11,9 @@ SRCS = 						\
 		eating.c			\
 		routine.c			\
 		wait_threads.c		\
+		ft_strcmp.c			\
+		errors.c			\
+		sleeping.c			\
 
 OBJS = $(SRCS:.c=.o)
 

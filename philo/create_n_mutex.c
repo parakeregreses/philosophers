@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 12:19:37 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/31 13:17:24 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/02 16:00:25 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 pthread_mutex_t	*mutex_creation_error(pthread_mutex_t *mutex, int n, int code)
 {
-	printf("pthread_mutex_create = error %code", code);
+	printf("pthread_mutex_create = error %d\n", code);
 	destroy_n_mutex_and_free(n, mutex);
 	return (NULL);
 }
 
 void	mutex_destruction_error(pthread_mutex_t *mutex, int code)
 {
-	printf("pthread_mutex_destroy = error %code", code);
+	printf("pthread_mutex_destroy = error %d\n", code);
 	free(mutex);
 }
 
@@ -31,11 +31,11 @@ pthread_mutex_t	*create_n_mutex(int n)
 	int				code;
 	pthread_mutex_t	*mutex;
 
-	mutex = malloc(sizeof(pthread_mutex_t) * n);
+	mutex = malloc(sizeof(pthread_mutex_t) * (n + 1));
 	if (mutex == NULL)
 		return (NULL);
 	i = 0;
-	while (i < n)
+	while (i <= n)
 	{
 		code = pthread_mutex_init(mutex + i, NULL);
 		if (code != 0)

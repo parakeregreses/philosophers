@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/02 15:00:42 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/02 16:11:17 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,13 +59,16 @@ enum e_booleen
 void			philosophers(t_philodata *data, long long t0);
 int				parsing(int argc, char **argv);
 t_philodata		*init_data(char **argv);
+
+/*LIBFT*/
 int				ft_atoi(const char *nptr);
 size_t			ft_strlen(const char *s);
+int				ft_strcmp(const char *s1, const char *s2);
 
 /*TIME MANAGEMENT*/
 
 long long		timestamp(void);
-void			print_state_change(int philo, long long t0, char *change);
+int				print_state_change(int philo, long long t0, char *change, t_routine_data *info);
 
 /*THREADS*/
 pthread_t		*create_n_thread(int n, pthread_mutex_t	*mutex,
@@ -80,5 +83,9 @@ void			destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex);
 void			*routine(void *arg);
 t_routine_data	*init_routine_data(pthread_mutex_t *mutex, t_philodata *data,
 					int i, long long t0);
-void			eating(t_routine_data *info, int i);
+int				eating(t_routine_data *info, int i, int left_time);
+int				sleeping(t_routine_data *info, int left_time);
+
+/*ERRORS*/
+int				lock_error(void);
 #endif
