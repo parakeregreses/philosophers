@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/02 16:11:17 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/04 13:43:04 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,8 +83,8 @@ void			destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex);
 void			*routine(void *arg);
 t_routine_data	*init_routine_data(pthread_mutex_t *mutex, t_philodata *data,
 					int i, long long t0);
-int				eating(t_routine_data *info, int i, int left_time);
-int				sleeping(t_routine_data *info, int left_time);
+long long		eating(t_routine_data *info, int i, int left_time, long long tv);
+long long		sleeping(t_routine_data *info, int left_time, long long tv);
 
 /*ERRORS*/
 int				lock_error(void);

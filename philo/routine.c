@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/02 16:13:42 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/04 13:43:56 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,14 @@ void	*routine(void *arg)
 	int				*i;
 
 	info = (t_routine_data *) arg;
-	tv = timestamp();
 	i = malloc(sizeof(int));
 	*i = 1;
 	left_time = info->data->die;
+	tv = timestamp();
 	while (left_time > 0)
 	{
-		printf("left_time = %d\n", left_time);
-		if (eating(info, *i, left_time) == -1)
+		// printf("left_time = %d\n", left_time);
+		if (eating(info, *i, left_time, tv) == -1)
 		{
 			print_state_change(info->philo_id, info->t0, "died", info);
 			return ((void *)i);
@@ -37,14 +37,16 @@ void	*routine(void *arg)
 		if (info->data->option > 0 && *i == info->data->option)
 			return ((void *)i);
 		left_time = info->data->die;
+		tv = timestamp();
 		print_state_change(info->philo_id, info->t0, "is sleeping", info);
-		if (sleeping(info, left_time) == -1)
+		tv = sleeping(info, left_time, tv);
+		if (tv == -1)
 		{
 			print_state_change(info->philo_id, info->t0, "died", info);
 			return ((void *)i);
 		}
 		print_state_change(info->philo_id, info->t0, "is thinking", info);
-		left_time = left_time - (timestamp() - info->t0);
+		left_time = left_time - (timestamp() - tv);
 	}
 	printf("left time = %d\n", left_time);
 	print_state_change(info->philo_id, info->t0, "died", info);
