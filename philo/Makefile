@@ -35,7 +35,6 @@ bonus : $(NAME)
 
 $(NAME) : $(OBJS)
 	$(CC) $(FLAGS) $(OBJS) -o $(NAME)
-	mv $(OBJS) objs
 
 clean : 
 	rm -rf $(OBJS)

@@ -6,43 +6,78 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:00:47 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 11:43:47 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/06 18:52:07 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-long long	eating(t_routine_data *info, int left_time, long long tv)
+void	*take_fork_routine(void *arg)
 {
-	int			fork;
+	t_lock	*lock;
 
-	fork = 1;
-	while (fork != 0)
+	lock = (t_lock *) arg;
+	pthread_mutex_lock(lock->fork);
+	pthread_join()
+	*(lock->locked) = 1;
+	return (NULL);
+}
+
+t_time	*take_fork(pthread_mutex_t *fork, t_time *time)
+{
+	pthread_t	thread;
+	int			*locked;
+	t_lock		*lock;
+
+	locked = malloc(sizeof(int));
+	*locked = 0;
+	lock = malloc(sizeof(t_lock));
+	lock->locked = locked;
+	lock->fork = fork;
+	pthread_create(&thread, NULL, take_fork_routine, (void *)lock);
+	pthread_detach(thread);
+	while (*locked != 1)
 	{
-		left_time = left_time - (timestamp() - tv);
-		tv = timestamp();
-		if (left_time <= 0)
-			return (-1);
-		fork = pthread_mutex_lock(&(info->mutex[info->philo_id -1]));
-		if (fork == EINVAL)
-			return (lock_error());
+		time->left = time->left - (timestamp() - time->tv);
+		time->tv = timestamp();
+		if (time->left <= 0)
+		{
+			time->tv = -1;
+			// free(locked);
+			// free(lock);
+			return (time);
+		}
+		usleep(10000);
 	}
-	print_state_change(info->philo_id, info->t0, "has taken left fork", info);
-	fork = 1;
-	while (fork != 0)
+	// free(locked);
+	// free(lock);
+	return (time);
+}
+
+t_time	*eating(t_routine_data *info, t_time *time)
+{
+	take_fork((void *)&(info->mutex[info->philo_id -1]), time);
+	if (time->left <= 0)
 	{
-		left_time = left_time - (timestamp() - tv);
-		tv = timestamp();
-		if (left_time <= 0)
-			return (-1);
-		fork = pthread_mutex_lock(&(info->mutex[info->fork2_id -1]));
-		if (fork == EINVAL)
-			return (lock_error());
+		if (time->tv == -1)
+			pthread_mutex_unlock(&(info->mutex[info->philo_id -1]));
+		return (time);
+	}
+	print_state_change(info->philo_id, info->t0, "has taken left fourchette", info);
+	take_fork((void *)&(info->mutex[info->fork2_id -1]), time);
+	if (time->left <= 0)
+	{
+		pthread_mutex_unlock(&(info->mutex[info->philo_id -1]));
+		if (time->tv == -1)
+			pthread_mutex_unlock(&(info->mutex[info->fork2_id -1]));
+		return (time);
 	}
 	print_state_change(info->philo_id, info->t0, "has taken right fork", info);
+	time->left = info->data->die;
+	time->tv = timestamp();
 	print_state_change(info->philo_id, info->t0, "is eating", info);
 	usleep(info->data->eat * 1000);
 	pthread_mutex_unlock(&(info->mutex[info->philo_id -1]));
 	pthread_mutex_unlock(&(info->mutex[info->fork2_id -1]));
-	return (tv);
+	return (time);
 }

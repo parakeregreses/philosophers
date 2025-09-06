@@ -6,49 +6,50 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 11:44:15 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/06 18:10:27 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-//tm : la derniere fois que le philo a mange
+t_time	*init_time(int die)
+{
+	t_time	*time;
+
+	time = malloc(sizeof(t_time));
+	time->left = die;
+	time->tv = timestamp();
+	return (time);
+}
+
 void	*routine(void *arg)
 {
 	t_routine_data	*info;
-	int				left_time;
-	long long		tv;
-	int				*i;
+	t_time			*time;
+	int				i;
 
 	info = (t_routine_data *) arg;
-	i = malloc(sizeof(int));
-	*i = 0;
-	left_time = info->data->die;
-	tv = timestamp();
-	while (left_time > 0)
+	time = init_time(info->data->die);
+	if (info->philo_id % 2 == 0)
+		usleep(10);
+	i = 0;
+	while (time->left > 0)
 	{
-		if (eating(info, left_time, tv) == -1)
-		{
-			print_state_change(info->philo_id, info->t0, "died", info);
-			return ((void *)i);
-		}
-		*i = *i + 1;
-		if (info->data->option > 0 && *i == info->data->option)
-			return ((void *)i);
-		left_time = info->data->die;
-		tv = timestamp();
+		time = eating(info, time);
+		if (time->left < 0)
+			return ((void *)&(info->philo_id));
+		if (info->data->option > 0 && ++i == info->data->option)
+			return ((void *)-1);
 		print_state_change(info->philo_id, info->t0, "is sleeping", info);
-		tv = sleeping(info, left_time, tv);
-		if (tv == -1)
-		{
-			print_state_change(info->philo_id, info->t0, "died", info);
-			return ((void *)i);
-		}
+		time->left = sleeping(info, time->left, time->tv);
+		time->tv = timestamp();
+		if (time->left <= 0)
+			return ((void *)&(info->philo_id));
 		print_state_change(info->philo_id, info->t0, "is thinking", info);
-		left_time = left_time - (timestamp() - tv);
+		printf("%d, time left = %d\n", info->philo_id, time->left);
 	}
-	print_state_change(info->philo_id, info->t0, "died", info);
-	return ((void *)i);
+	free(time);
+	return ((void *) &(info->philo_id));
 }
 
 int	find_fork2_id(int i, int n)

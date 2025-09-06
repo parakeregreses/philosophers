@@ -6,13 +6,13 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 14:06:19 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/02 15:54:27 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/06 15:55:04 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-int	wait_threads(pthread_t *threads, int n)
+int	*wait_threads(pthread_t *threads, int n)
 {
 	int	i;
 	int	*r;
@@ -23,10 +23,7 @@ int	wait_threads(pthread_t *threads, int n)
 	{
 		pthread_join(threads[i], (void **)&r);
 		if (r != NULL)
-		{
-			free(r);
-			return (0);
-		}
+			return (r);
 		i++;
 	}
 	return (0);
