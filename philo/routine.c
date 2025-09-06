@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/04 13:43:56 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/06 11:44:15 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,12 @@ void	*routine(void *arg)
 
 	info = (t_routine_data *) arg;
 	i = malloc(sizeof(int));
-	*i = 1;
+	*i = 0;
 	left_time = info->data->die;
 	tv = timestamp();
 	while (left_time > 0)
 	{
-		// printf("left_time = %d\n", left_time);
-		if (eating(info, *i, left_time, tv) == -1)
+		if (eating(info, left_time, tv) == -1)
 		{
 			print_state_change(info->philo_id, info->t0, "died", info);
 			return ((void *)i);
@@ -48,7 +47,6 @@ void	*routine(void *arg)
 		print_state_change(info->philo_id, info->t0, "is thinking", info);
 		left_time = left_time - (timestamp() - tv);
 	}
-	printf("left time = %d\n", left_time);
 	print_state_change(info->philo_id, info->t0, "died", info);
 	return ((void *)i);
 }

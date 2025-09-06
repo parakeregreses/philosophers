@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/04 13:43:04 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/06 11:44:01 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,8 @@ int				ft_strcmp(const char *s1, const char *s2);
 /*TIME MANAGEMENT*/
 
 long long		timestamp(void);
-int				print_state_change(int philo, long long t0, char *change, t_routine_data *info);
+int				print_state_change(int philo, long long t0, char *change,
+					t_routine_data *info);
 
 /*THREADS*/
 pthread_t		*create_n_thread(int n, pthread_mutex_t	*mutex,
@@ -78,12 +79,13 @@ int				wait_threads(pthread_t *threads, int n);
 /*MUTEX*/
 pthread_mutex_t	*create_n_mutex(int n);
 void			destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex);
+void			destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex);
 
 /*ROUTINE*/
 void			*routine(void *arg);
 t_routine_data	*init_routine_data(pthread_mutex_t *mutex, t_philodata *data,
 					int i, long long t0);
-long long		eating(t_routine_data *info, int i, int left_time, long long tv);
+long long		eating(t_routine_data *info, int left_time, long long tv);
 long long		sleeping(t_routine_data *info, int left_time, long long tv);
 
 /*ERRORS*/

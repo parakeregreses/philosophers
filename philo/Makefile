@@ -14,6 +14,7 @@ SRCS = 						\
 		ft_strcmp.c			\
 		errors.c			\
 		sleeping.c			\
+		destroy_n_mutex.c	\
 
 OBJS = $(SRCS:.c=.o)
 
@@ -34,6 +35,7 @@ bonus : $(NAME)
 
 $(NAME) : $(OBJS)
 	$(CC) $(FLAGS) $(OBJS) -o $(NAME)
+	mv $(OBJS) objs
 
 clean : 
 	rm -rf $(OBJS)

@@ -1,9 +1,5 @@
-le philo peut mourir pendant son sommeil ou en tenant une seule fourchette en main
-
 datarace
 
 quand 1 seul philo meurt, tout s'arrete
 
 leaks
-
-left time a update mdrrrrrrrrrrrrrrrrr
