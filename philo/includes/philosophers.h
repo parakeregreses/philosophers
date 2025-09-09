@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 18:52:24 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/09 15:01:55 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ typedef struct s_philodata
 
 typedef struct s_routine_data
 {
-	int				philo_id;
+	int				*philo_id;
 	int				fork2_id;
 	pthread_mutex_t	*mutex;
 	t_philodata		*data;
@@ -99,6 +99,7 @@ t_routine_data	*init_routine_data(pthread_mutex_t *mutex, t_philodata *data,
 					int i, long long t0);
 t_time			*eating(t_routine_data *info, t_time *time);
 int				sleeping(t_routine_data *info, int left_time, long long tv);
+int				philo_dead(int **philo_status, int n);
 
 /*ERRORS*/
 t_time			*lock_error(t_time *time);

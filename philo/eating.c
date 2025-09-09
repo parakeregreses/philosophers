@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:00:47 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 18:52:07 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/09 14:54:35 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	*take_fork_routine(void *arg)
 
 	lock = (t_lock *) arg;
 	pthread_mutex_lock(lock->fork);
-	pthread_join()
 	*(lock->locked) = 1;
 	return (NULL);
 }

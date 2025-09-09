@@ -15,6 +15,7 @@ SRCS = 						\
 		errors.c			\
 		sleeping.c			\
 		destroy_n_mutex.c	\
+		is_philo_dead.c		\
 
 OBJS = $(SRCS:.c=.o)
 

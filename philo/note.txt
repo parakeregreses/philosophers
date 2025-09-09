@@ -14,3 +14,5 @@ probleme pour attendre que le philosophe meurt quand celui ci est en train d'att
  -> il faut partager l'ID du thread l'appelant dans le detache, comme ca si le lock est fait trop tard, hop on ecrit pas dans la memoire qui est deja liberee.
 
  idem pour locked
+
+ Avec pthread_join, on ne peut attendre que la fin d'un thread specifique, et non "n'importe que process" comme avec wait. Je vais donc creer un thread special qui verifie si les philosophes sont bien tous vivant.

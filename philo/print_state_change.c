@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 10:59:54 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 11:25:47 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/09 13:41:24 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int	print_state_change(int philo, long long t0, char *change,
 	{
 		print_mutex = pthread_mutex_lock(&(info->mutex[info->data->n]));
 		if (print_mutex == EINVAL)
-			return (lock_error());
+			return (-1000); /// return lock error
 	}
 	printf("%lld %d %s\n", (tv - t0), philo, change);
 	pthread_mutex_unlock(&(info->mutex[info->data->n]));

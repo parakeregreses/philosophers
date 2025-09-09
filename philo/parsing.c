@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 12:37:13 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/31 12:48:32 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/09 14:50:04 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,15 @@ time_to_sleep [number_of_times_each_philosopher_must_eat]\n");
 		{
 			if (argv[i][j] < 48 || argv[i][j] > 57)
 			{
-				printf("%s : numeric argument required\n", argv[i]);
+				printf("%s : numeric and positive argument required\n", argv[i]);
 				return (FALSE);
 			}
 			j++;
+		}
+		if (ft_atoi(argv[1]) < 1)
+		{
+			printf("%s : invalid number\n", argv[i]);
+			return (FALSE);
 		}
 		i++;
 	}
