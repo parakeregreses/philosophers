@@ -27,6 +27,8 @@ CC = cc
 
 FLAGS = -Wall -Wextra -Werror -I$(INCLUDE)
 
+# FSANITIZE = -fsanitize=address -g
+
 all : $(NAME)
 
 bonus : $(NAME)

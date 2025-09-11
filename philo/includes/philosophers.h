@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/11 09:57:21 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/11 13:17:31 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ typedef struct s_lock
 	int				*locked;
 	int				*dead;
 	pthread_mutex_t	*fork;
+	pthread_mutex_t	*mutex;
 }				t_lock;
 
 enum e_booleen

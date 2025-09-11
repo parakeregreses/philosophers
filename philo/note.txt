@@ -6,3 +6,7 @@ gcc -fsanitize=thread -g threads.c && ./a.out
 On nous avertira bien avec un “WARNING: ThreadSanitizer: data race”.
 
 parfois l'affichage de la mort du thread a lieu moins de 10 ms apres la vraie mort.. je comprends pas pq 
+
+
+
+regerer le programme pour le faire stopper correctement si philo x died / si autre philo died avec bon message erreur

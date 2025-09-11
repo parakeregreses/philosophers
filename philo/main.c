@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:06:20 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/02 14:05:49 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/11 13:14:07 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 
 int	main(int argc, char **argv)
 {
+	// printf("hello\n");
+	// (void) argc;
+	// (void) argv;
 	long long		*t0;
 	t_philodata		*data;
 
