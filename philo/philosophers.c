@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:13:28 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/09 14:40:26 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:36:40 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,11 @@ void	philosophers(t_philodata *data, long long t0)
 		return ;
 	// r = wait_threads(threads, data->n);
 	// free(threads);
-	while (lock != 0)
-		lock = pthread_mutex_lock(&mutex[data->n]);
+	// while (lock != 0)
+	// 	lock = pthread_mutex_lock(&mutex[data->n]);
 	// if (*r != -1)
-	printf("%lld %d %s\n", (timestamp() - t0), 0, "died");
+	// printf("ok\n");
 	// free(r);
 	destroy_n_mutex_and_free(data->n, mutex);
+	// printf("ok\n");
 }

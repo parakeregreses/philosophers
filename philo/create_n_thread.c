@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 11:10:07 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/09 14:42:32 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:45:39 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ pthread_t	*create_n_thread(int n, pthread_mutex_t *mutex,
 		philo_status[i] = &(routine_data->philo_id);
 		i++;
 	}
-	while (philo_dead(philo_status, n) == FALSE)
+	while (philo_dead(philo_status, data, &mutex[n], t0) == FALSE)
 		(void) 1;
 	return (threads);
 }

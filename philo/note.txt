@@ -1,18 +1,8 @@
-datarace
-
 leaks
 penser a free time notamment
 
+D’ailleurs, si on compile le programme avec les options -fsanitize=thread et -g avant de l’éxecuter, comme ceci :
+gcc -fsanitize=thread -g threads.c && ./a.out
+On nous avertira bien avec un “WARNING: ThreadSanitizer: data race”.
 
-probleme pour attendre que le philosophe meurt quand celui ci est en train d'attendre que sa fourchette soit disponible
- Si le mutex est déjà verrouillé par un autre thread, pthread_mutex_lock suspend le thread appelant jusqu'à ce que le mutex soit déverrouillé. 
- prlbm de leak au niveau de take fork routine si le temps arrive a 0 avant que r soit renvoyee (et donc free)
-
- faut-il a posteriori regarder si on est mort et tricher sur l'heure du message ? me parait pas ouf
-
- creer une structure partagee dans laquelle on peut update un statut (mort) qui indique a tous les threads que qqun est mort, comme ca pas besoin de attendre avec join
- -> il faut partager l'ID du thread l'appelant dans le detache, comme ca si le lock est fait trop tard, hop on ecrit pas dans la memoire qui est deja liberee.
-
- idem pour locked
-
- Avec pthread_join, on ne peut attendre que la fin d'un thread specifique, et non "n'importe que process" comme avec wait. Je vais donc creer un thread special qui verifie si les philosophes sont bien tous vivant.
+parfois l'affichage de la mort du thread a lieu moins de 10 ms apres la vraie mort.. je comprends pas pq 

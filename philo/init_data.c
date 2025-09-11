@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:15:26 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/08/31 13:44:35 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:59:06 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,10 @@
 t_philodata	*init_data(char **argv)
 {
 	t_philodata	*data;
+	int			*death;
 
 	data = malloc(sizeof(t_philodata));
+	death = malloc(sizeof(int));
 	if (data == NULL)
 		return (NULL);
 	data->n = ft_atoi(argv[1]);
@@ -27,5 +29,7 @@ t_philodata	*init_data(char **argv)
 		data->option = ft_atoi(argv[5]);
 	else
 		data->option = -1;
+	data->dead = death;
+	*(data->dead) = 0;
 	return (data);
 }

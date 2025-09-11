@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 11:32:52 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 15:56:13 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/11 11:22:47 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,19 @@ void	destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex)
 	int	code;
 
 	i = 0;
-	while (i < n)
+	while (i < n - 1)
 	{
 		lock = 1;
-		while (lock != 0)
-			lock = pthread_mutex_lock(mutex + i);
+		pthread_mutex_lock(mutex + i);
 		pthread_mutex_unlock(mutex + i);
 		code = pthread_mutex_destroy(mutex + i);
 		if (code != 0)
 			return (mutex_destruction_error(mutex, code));
 		i++;
 	}
+	pthread_mutex_unlock(mutex + n);
+	code = pthread_mutex_destroy(mutex + n);
+	if (code != 0)
+		return (mutex_destruction_error(mutex, code));
 	free(mutex);
 }
