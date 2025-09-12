@@ -6,33 +6,20 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:13:28 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/11 09:36:40 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/12 12:57:43 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-void	philosophers(t_philodata *data, long long t0)
+void	philosophers(t_global_data *global_data)
 {
-	pthread_mutex_t	*mutex;
-	pthread_t		*threads;
-	int				lock;
-	// int				*r;
+	t_watch_data	*watch_data;
 
-	lock = 1;
-	mutex = create_n_mutex(data->n);
-	if (mutex == NULL)
-		return ;
-	threads = create_n_thread(data->n, mutex, data, t0);
-	if (threads == NULL)
-		return ;
-	// r = wait_threads(threads, data->n);
-	// free(threads);
-	// while (lock != 0)
-	// 	lock = pthread_mutex_lock(&mutex[data->n]);
-	// if (*r != -1)
-	// printf("ok\n");
-	// free(r);
-	destroy_n_mutex_and_free(data->n, mutex);
-	// printf("ok\n");
+	watch_data = init_watch_data(global_data);
+	create_n_thread(global_data, watch_data);
+	// destroy_n_mutex_and_free(global_data->n, global_data->mutex);
+	free_tab_i((int **) watch_data->last_meal, global_data->n);
+	free_tab_i(watch_data->n_meal, global_data->n);
+	free(watch_data);
 }

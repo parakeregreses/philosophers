@@ -3,7 +3,7 @@ penser a free time notamment
 
 D’ailleurs, si on compile le programme avec les options -fsanitize=thread et -g avant de l’éxecuter, comme ceci :
 gcc -fsanitize=thread -g threads.c && ./a.out
-On nous avertira bien avec un “WARNING: ThreadSanitizer: data race”.
+On nous avertira bien avec un “WARNING: ThreadSanitizer: global_data race”.
 
 parfois l'affichage de la mort du thread a lieu moins de 10 ms apres la vraie mort.. je comprends pas pq 
 

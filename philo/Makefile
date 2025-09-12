@@ -1,5 +1,5 @@
 SRCS = 						\
-		init_data.c			\
+		init_global_data.c			\
 		philosophers.c		\
 		main.c				\
 		ft_atoi.c			\
@@ -16,6 +16,10 @@ SRCS = 						\
 		sleeping.c			\
 		destroy_n_mutex.c	\
 		is_philo_dead.c		\
+		init_watch_data.c	\
+		free_tab_i.c		\
+		init_meal_time.c	\
+		init_n_meal.c		\
 
 OBJS = $(SRCS:.c=.o)
 

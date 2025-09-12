@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/11 11:50:00 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/12 13:01:34 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,39 +24,40 @@ t_time	*init_time(int die)
 
 void	*routine(void *arg)
 {
-	t_routine_data	*info;
-	t_time			*time;
-	int				i;
+	t_routine	*info;
+	t_time		*time; 
 
-	info = (t_routine_data *) arg;
-	time = init_time(info->data->die);
-	if (info->philo_id % 2 == 0)
-		usleep(10);
-	i = 0;
-	while (time->left > 0 && *(info->data->dead) == 0)
-	{
-		time = eating(info, time);
-		if (time->left <= 0 || *(info->data->dead) != 0)
-		{
-			info->philo_id = -1;
-			return ((void *)&(info->philo_id));
-		}
-		if (info->data->option > 0 && ++i == info->data->option)
-		{
-			info->philo_id = 0;
-			return ((void *)-1);
-		}
-		print_state_change(info->philo_id, info->t0, "is sleeping", info);
-		time->left = sleeping(info, time->left, time->tv);
-		time->tv = timestamp();
-		if (time->left <= 0|| *(info->data->dead) != 0)
-		{
-			info->philo_id = -1;
-			return ((void *)&(info->philo_id));
-		}
-		print_state_change(info->philo_id, info->t0, "is thinking", info);
-	}
-	free(time);
-	info->philo_id = -1;
-	return ((void *) &(info->philo_id));
+	if (arg == NULL)
+		return (NULL);
+	info = (t_routine *) arg;
+	time = init_time(info->global_data->die);
+	// if (info->self_data->philo_id % 2 == 0)
+	// 	usleep(10);
+	// i = 0;
+	// while (time->left > 0 && *(info->global_data->dead) == 0)
+	// {
+	// 	time = eating(info, time);
+	// 	if (time->left <= 0 || *(info->global_data->dead) != 0)
+	// 	{
+	// 		info->self_data->philo_id = -1;
+	// 		return ((void *)&(info->self_data->philo_id));
+	// 	}
+	// 	if (info->global_data->option > 0 && ++i == info->global_data->option)
+	// 	{
+	// 		info->self_data->philo_id = 0;
+	// 		return ((void *)-1);
+	// 	}
+	// 	print_state_change(info->self_data->philo_id, info->global_data->t0, "is sleeping", info);
+	// 	time->left = sleeping(info, time->left, time->tv);
+	// 	time->tv = timestamp();
+	// 	if (time->left <= 0|| *(info->global_data->dead) != 0)
+	// 	{
+	// 		info->self_data->philo_id = -1;
+	// 		return ((void *)&(info->self_data->philo_id));
+	// 	}
+	// 	print_state_change(info->self_data->philo_id, info->global_data->t0, "is thinking", info);
+	// }
+	// free(time);
+	// info->self_data->philo_id = -1;
+	return ((void *) &(info->self_data->philo_id));
 }

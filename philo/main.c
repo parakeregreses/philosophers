@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:06:20 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/11 13:14:07 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/12 12:58:32 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,15 @@
 
 int	main(int argc, char **argv)
 {
-	// printf("hello\n");
-	// (void) argc;
-	// (void) argv;
-	long long		*t0;
-	t_philodata		*data;
+	t_global_data		*global_data;
 
-	t0 = malloc(sizeof(long long));
-	*t0 = timestamp();
 	if (parsing(argc, argv) == FALSE)
 		return (1);
-	data = init_data(argv);
-	if (data == NULL)
+	global_data = init_global_data(argv);
+	if (global_data == NULL)
 		return (1);
-	philosophers(data, *t0);
+	philosophers(global_data);
+	free(global_data->dead);
+	free(global_data->mutex);
+	free(global_data);
 }

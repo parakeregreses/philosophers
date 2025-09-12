@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 11:10:07 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/11 09:45:39 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/12 13:15:23 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,55 +19,58 @@ int	find_fork2_id(int i, int n)
 	return (i + 1);
 }
 
-t_routine_data	*init_routine_data(pthread_mutex_t *mutex,
-					t_philodata *data, int i, long long t0)
+t_routine	*init_routine_arg(t_global_data *global_data, int i, t_watch_data *watch_data)
 {
-	t_routine_data	*routine_data;
+	t_self_data	*self_data;
+	t_routine	*routine_arg;
 
-	routine_data = malloc(sizeof(t_routine_data));
-	if (routine_data == NULL)
+	self_data = malloc(sizeof(t_self_data));
+	if (self_data == NULL)
 		return (NULL);
-	routine_data->mutex = mutex;
-	routine_data->data = data;
-	routine_data->philo_id = i;
-	routine_data->t0 = t0;
-	routine_data->fork2_id = find_fork2_id(i, data->n);
-	return (routine_data);
+	self_data->philo_id = i + 1;
+	self_data->fork_id = find_fork2_id(i + 1, global_data->n);
+	self_data->last_meal = watch_data->last_meal[i];
+	self_data->n_meal = watch_data->n_meal[i];
+	routine_arg = malloc(sizeof(t_routine));
+	if (routine_arg == NULL)
+	{
+		free(self_data);
+		return (NULL);
+	}
+	routine_arg->global_data = global_data;
+	routine_arg->self_data = self_data;
+	return (routine_arg);
 }
 
-pthread_t	*thread_creation_error(pthread_t *threads, int code, int **tab)
+pthread_t	*thread_creation_error(pthread_t *threads, int code)
 {
 	printf("pthread_create = error %code", code);
 	free(threads);
-	free(tab);
 	return (NULL);
 }
 
-pthread_t	*create_n_thread(int n, pthread_mutex_t *mutex,
-				t_philodata *data, long long t0)
+pthread_t	*create_n_thread(t_global_data *global_data, t_watch_data *watch_data)
 {
-	int				i;
-	int				code;
-	pthread_t		*threads;
-	int				**philo_status;
-	t_routine_data	*routine_data;
+	int			i;
+	int			code;
+	pthread_t	*threads;
+	t_routine	*routine_arg;
 
-	philo_status = malloc(sizeof(int *) * n);
-	threads = malloc(sizeof(pthread_t) * n);
+	threads = malloc(sizeof(pthread_t) * global_data->n);
 	if (threads == NULL)
 		return (NULL);
 	i = 0;
-	while (i < n)
+	while (i < global_data->n)
 	{
-		routine_data = init_routine_data(mutex, data, i + 1, t0);
+		routine_arg = init_routine_arg(global_data, i, watch_data);
 		code = pthread_create(threads + i, NULL, routine,
-				(void *) routine_data);
+				(void *) routine_arg);
 		if (code != 0)
-			return (thread_creation_error(threads, code, philo_status));
-		philo_status[i] = &(routine_data->philo_id);
+			return (thread_creation_error(threads, code));
 		i++;
 	}
-	while (philo_dead(philo_status, data, &mutex[n], t0) == FALSE)
-		(void) 1;
+	free(threads);
+	// while (philo_dead(philo_status, global_data, &mutex[n], t0) == FALSE)
+	// 	(void) 1;
 	return (threads);
 }
