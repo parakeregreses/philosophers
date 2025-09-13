@@ -6,13 +6,12 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/12 17:38:10 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/12 12:40:55 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 16:32:56 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-// tv->tv_usec is time, in microsecondes.
 long long	timestamp(void)
 {
 	struct timeval	*tv;

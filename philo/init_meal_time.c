@@ -6,13 +6,13 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 11:26:00 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/12 11:57:50 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 13:57:26 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-long long	**init_meal_time(int n)
+long long	**init_meal_time(int n, long long t0)
 {
 	long long	**meal_time;
 	int			i;
@@ -29,6 +29,7 @@ long long	**init_meal_time(int n)
 			free_tab_i((int **) meal_time, i);
 			return (NULL);
 		}
+		*(meal_time[i]) = t0;
 		i++;
 	}
 	return (meal_time);

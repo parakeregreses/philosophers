@@ -20,6 +20,7 @@ SRCS = 						\
 		free_tab_i.c		\
 		init_meal_time.c	\
 		init_n_meal.c		\
+		watch_philo.c		\
 
 OBJS = $(SRCS:.c=.o)
 

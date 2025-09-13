@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 12:29:31 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/12 13:14:46 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 13:56:27 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ t_watch_data	*init_watch_data(t_global_data *global_data)
 	watch_data = malloc(sizeof(t_watch_data));
 	if (watch_data == NULL)
 		return (NULL);
-	watch_data->last_meal = init_meal_time(global_data->n);
+	watch_data->last_meal = init_meal_time(global_data->n, global_data->t0);
 	if (watch_data->last_meal == NULL)
 	{
 		free(watch_data);

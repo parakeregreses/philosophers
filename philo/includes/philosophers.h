@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:07:51 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/12 13:01:05 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 14:12:45 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ void			free_tab_i(int **tab, int n);
 
 /*TIME MANAGEMENT*/
 
-long long		**init_meal_time(int n);
+long long		**init_meal_time(int n, long long t0);
 int				**init_n_meal(int n);
 t_watch_data	*init_watch_data(t_global_data *global_data);
 long long		timestamp(void);
@@ -114,11 +114,12 @@ void			destroy_n_mutex_and_free(int n, pthread_mutex_t *mutex);
 
 /*ROUTINE*/
 void			*routine(void *arg);
-t_routine	*init_routine(pthread_mutex_t *mutex, t_global_data *global_data,
+t_routine		*init_routine(pthread_mutex_t *mutex, t_global_data *global_data,
 					int i, long long t0);
-t_time			*eating(t_routine *info, t_time *time);
+int				eating(t_routine *info);
 int				sleeping(t_routine *info, int left_time, long long tv);
 int				philo_dead(int **philo_status, t_global_data *global_data, pthread_mutex_t *mutex, long long t0);
+void			watch_philo(t_watch_data *watch_data, t_global_data *global_data);
 
 /*ERRORS*/
 t_time			*lock_error(t_time *time);

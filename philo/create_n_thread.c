@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 11:10:07 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/12 13:15:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 16:50:42 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 
 int	find_fork2_id(int i, int n)
 {
+	// printf("id = %i, fork = %i, n = %i\n", i + 1, n);
 	if (i == n)
-		return (1);
-	return (i + 1);
+		return (0);
+	return (i);
 }
 
 t_routine	*init_routine_arg(t_global_data *global_data, int i, t_watch_data *watch_data)
@@ -42,9 +43,9 @@ t_routine	*init_routine_arg(t_global_data *global_data, int i, t_watch_data *wat
 	return (routine_arg);
 }
 
-pthread_t	*thread_creation_error(pthread_t *threads, int code)
+pthread_t	*thread_error(pthread_t *threads, int code, char *message)
 {
-	printf("pthread_create = error %code", code);
+	printf("%s %code", message, code);
 	free(threads);
 	return (NULL);
 }
@@ -66,11 +67,15 @@ pthread_t	*create_n_thread(t_global_data *global_data, t_watch_data *watch_data)
 		code = pthread_create(threads + i, NULL, routine,
 				(void *) routine_arg);
 		if (code != 0)
-			return (thread_creation_error(threads, code));
+			return (thread_error(threads, code, "pthread_create = error"));
+		code = pthread_detach(threads[i]);
+		if (code != 0)
+			return (thread_error(threads, code, "pthread_detach = error"));
 		i++;
 	}
+	i = 0;
+	// while (*(global_data->dead) == 0)
+	// 	usleep(10);
 	free(threads);
-	// while (philo_dead(philo_status, global_data, &mutex[n], t0) == FALSE)
-	// 	(void) 1;
 	return (threads);
 }

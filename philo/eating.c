@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:00:47 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/12 13:01:23 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 16:52:22 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,23 +71,29 @@
 // 	return (time);
 // }
 
-// t_time	*eating(t_routine *info, t_time *time)
-// {
-// 	time = take_fork(&(info->mutex[info->philo_id -1]), time, info, "has taken left fork");
-// 	printf("%lld time left = %d\n", (timestamp() - info->t0), time->left);
-// 	if (time->left <= 0)
-// 		return (time);
-// 	time = take_fork(&(info->mutex[info->fork2_id -1]), time, info, "has taken right fork");
-// 	if (time->left <= 0)
-// 	{
-// 		pthread_mutex_unlock(&(info->mutex[info->philo_id -1]));
-// 		return (time);
-// 	}
-// 	time->left = info->global_data->die;
-// 	time->tv = timestamp();
-// 	print_state_change(info->philo_id, info->t0, "is eating", info);
-// 	usleep(info->global_data->eat * 1000);
-// 	pthread_mutex_unlock(&(info->mutex[info->philo_id -1]));
-// 	pthread_mutex_unlock(&(info->mutex[info->fork2_id -1]));
-// 	return (time);
-// }
+int	eating(t_routine *info)
+{
+	// printf("philo = %d, fork1 = %d\n", info->self_data->philo_id, info->self_data->philo_id - 1);
+	pthread_mutex_lock(&(info->global_data->mutex[info->self_data->philo_id - 1]));
+	if (*(info->global_data->dead) == 1)
+	{
+		pthread_mutex_unlock(&(info->global_data->mutex[info->self_data->philo_id - 1]));
+		return (-1);
+	}
+	print_state_change(info->self_data->philo_id, info->global_data, "has taken left fork");
+	// printf("philo = %d, fork2 = %d\n", info->self_data->philo_id, info->self_data->fork_id);
+	pthread_mutex_lock(&(info->global_data->mutex[info->self_data->fork_id]));
+	if (*(info->global_data->dead) == 1)
+	{
+		pthread_mutex_unlock(&(info->global_data->mutex[info->self_data->fork_id]));
+		pthread_mutex_unlock(&(info->global_data->mutex[info->self_data->philo_id - 1]));
+		return (-1);
+	}
+	print_state_change(info->self_data->philo_id, info->global_data, "has taken right fork");
+	*(info->self_data->last_meal) = timestamp();
+	print_state_change(info->self_data->philo_id, info->global_data, "is eating");
+	usleep(info->global_data->eat * 1000);
+	pthread_mutex_unlock(&(info->global_data->mutex[info->self_data->fork_id]));
+	pthread_mutex_unlock(&(info->global_data->mutex[info->self_data->philo_id - 1]));
+	return (1);
+}
