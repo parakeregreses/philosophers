@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 12:19:37 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/06 18:05:46 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 18:10:35 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,11 @@ pthread_mutex_t	*create_n_mutex(int n)
 	int				code;
 	pthread_mutex_t	*mutex;
 
-	mutex = malloc(sizeof(pthread_mutex_t) * (n + 1));
+	mutex = malloc(sizeof(pthread_mutex_t) * (n + 2));
 	if (mutex == NULL)
 		return (NULL);
 	i = 0;
-	while (i <= n)
+	while (i <= (n + 1))
 	{
 		code = pthread_mutex_init(mutex + i, NULL);
 		if (code != 0)

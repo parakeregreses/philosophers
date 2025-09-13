@@ -6,20 +6,29 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:41:23 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/13 16:54:47 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 18:19:48 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philosophers.h"
 
-t_time	*init_time(int die)
+int	check_data(t_routine *info, int n)
 {
-	t_time	*time;
+	pthread_mutex_lock(&info->global_data->mutex[n + 1]);
+	if (*(info->global_data->dead) == 0)
+	{
+		pthread_mutex_unlock(&info->global_data->mutex[n + 1]);
+		return (0);
+	}
+	pthread_mutex_unlock(&info->global_data->mutex[n + 1]);
+	return (1);
+}
 
-	time = malloc(sizeof(t_time));
-	time->left = die;
-	time->tv = timestamp();
-	return (time);
+void	*free_exit_routine(t_routine *info)
+{
+	free(info->self_data);
+	free(info);
+	return (NULL);
 }
 
 void	*routine(void *arg)
@@ -29,56 +38,23 @@ void	*routine(void *arg)
 	if (arg == NULL)
 		return (NULL);
 	info = (t_routine *) arg;
-	if (info->self_data->philo_id % 2 == 0)
+	if (info->self_data->id % 2 == 0)
 		usleep(10);
-	while(*(info->global_data->dead) == 0)
+	while (check_data(info, info->global_data->n) == 0)
 	{
 		if (eating(info) == -1)
-			return (NULL);
-		print_state_change(info->self_data->philo_id, info->global_data, "sleeping");
+			return (free_exit_routine(info));
+		*(info->self_data->n_meal) = *(info->self_data->n_meal) + 1;
+		if (info->global_data->option != -1
+			&& *(info->self_data->n_meal) == info->global_data->option)
+			return (free_exit_routine(info));
+		if (check_data(info, info->global_data->n) != 0)
+			return (free_exit_routine(info));
+		print_state_change(info->self_data->id, info->global_data, "sleeping");
 		usleep(info->global_data->sleep * 1000);
-		print_state_change(info->self_data->philo_id, info->global_data, "thinking");
+		if (check_data(info, info->global_data->n) != 0)
+			return (free_exit_routine(info));
+		print_state_change(info->self_data->id, info->global_data, "thinking");
 	}
-	print_state_change(info->self_data->philo_id, info->global_data, "sadness !\n");
-	return (NULL);
+	return (free_exit_routine(info));
 }
-
-// void	*routine(void *arg)
-// {
-// 	t_routine	*info;
-// 	t_time		*time; 
-
-// 	if (arg == NULL)
-// 		return (NULL);
-// 	info = (t_routine *) arg;
-// 	time = init_time(info->global_data->die);
-// 	// if (info->self_data->philo_id % 2 == 0)
-// 	// 	usleep(10);
-// 	// i = 0;
-// 	// while (time->left > 0 && *(info->global_data->dead) == 0)
-// 	// {
-// 	// 	time = eating(info, time);
-// 	// 	if (time->left <= 0 || *(info->global_data->dead) != 0)
-// 	// 	{
-// 	// 		info->self_data->philo_id = -1;
-// 	// 		return ((void *)&(info->self_data->philo_id));
-// 	// 	}
-// 	// 	if (info->global_data->option > 0 && ++i == info->global_data->option)
-// 	// 	{
-// 	// 		info->self_data->philo_id = 0;
-// 	// 		return ((void *)-1);
-// 	// 	}
-// 	// 	print_state_change(info->self_data->philo_id, info->global_data->t0, "is sleeping", info);
-// 	// 	time->left = sleeping(info, time->left, time->tv);
-// 	// 	time->tv = timestamp();
-// 	// 	if (time->left <= 0|| *(info->global_data->dead) != 0)
-// 	// 	{
-// 	// 		info->self_data->philo_id = -1;
-// 	// 		return ((void *)&(info->self_data->philo_id));
-// 	// 	}
-// 	// 	print_state_change(info->self_data->philo_id, info->global_data->t0, "is thinking", info);
-// 	// }
-// 	// free(time);
-// 	// info->self_data->philo_id = -1;
-// 	return ((void *) &(info->self_data->philo_id));
-// }

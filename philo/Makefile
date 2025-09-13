@@ -1,5 +1,5 @@
 SRCS = 						\
-		init_global_data.c			\
+		init_global_data.c	\
 		philosophers.c		\
 		main.c				\
 		ft_atoi.c			\
@@ -10,12 +10,7 @@ SRCS = 						\
 		parsing.c			\
 		eating.c			\
 		routine.c			\
-		wait_threads.c		\
-		ft_strcmp.c			\
-		errors.c			\
-		sleeping.c			\
 		destroy_n_mutex.c	\
-		is_philo_dead.c		\
 		init_watch_data.c	\
 		free_tab_i.c		\
 		init_meal_time.c	\

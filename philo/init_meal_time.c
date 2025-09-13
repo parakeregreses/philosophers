@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 11:26:00 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/13 13:57:26 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 17:23:20 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@ long long	**init_meal_time(int n, long long t0)
 {
 	long long	**meal_time;
 	int			i;
-	
+
 	i = 0;
-	meal_time = malloc(sizeof(long long	**) * n);
+	meal_time = malloc(sizeof(long long **) * n);
 	if (meal_time == NULL)
 		return (NULL);
 	while (i < n)

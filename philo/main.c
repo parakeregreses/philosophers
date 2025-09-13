@@ -6,7 +6,7 @@
 /*   By: jlaine-b <jlaine-b@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/10 17:06:20 by jlaine-b          #+#    #+#             */
-/*   Updated: 2025/09/13 16:32:08 by jlaine-b         ###   ########.fr       */
+/*   Updated: 2025/09/13 18:03:19 by jlaine-b         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,6 @@
 
 int	main(int argc, char **argv)
 {
-	// (void) argc;
-	// (void) argv;
-
-	// printf("%lld\n", timestamp());
-	// // usleep(3000);
-	// printf("%lld\n", timestamp());
 	t_global_data		*global_data;
 
 	if (parsing(argc, argv) == FALSE)
@@ -31,5 +25,4 @@ int	main(int argc, char **argv)
 	free(global_data->dead);
 	free(global_data->mutex);
 	free(global_data);
-	
 }
